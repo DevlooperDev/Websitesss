@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Subject Dashboard (Full Interactive Structure)</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f4;
+            }
+
+            /* --- Navigation Bar --- */
+            .navbar {
+                overflow: hidden;
+                background-color: #333;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar a {
+                float: left;
+                display: block;
+                color: white;
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+                transition: background-color 0.3s;
+            }
+
+            .navbar a:hover {
+                background-color: #575757;
+            }
+
+            .navbar a.active-link {
+                background-color: #04aa6d;
+                color: white;
+            }
+
+            /* --- Dropdown Styling --- */
+            .dropdown {
+                float: left;
+                overflow: hidden;
+            }
+
+            .dropdown .dropbtn {
+                font-size: 16px;
+                border: none;
+                outline: none;
+                color: white;
+                padding: 14px 16px;
+                background-color: inherit;
+                font-family: inherit;
+                margin: 0;
+                cursor: pointer;
+            }
+
+            .navbar a:hover,
+            .dropdown:hover .dropbtn {
+                background-color: #575757;
+            }
+
+            .dropdown-content {
+                display: none;
+                position: absolute;
+                background-color: #f9f9f9;
+                min-width: 160px;
+                box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+                z-index: 1;
+            }
+
+            .dropdown-content a {
+                float: none;
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+                text-align: left;
+            }
+
+            .dropdown-content a:hover {
+                background-color: #ddd;
+            }
+
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+
+            /* --- Tab Content Styling --- */
+            .tab-content {
+                padding: 20px;
+                margin: 20px;
+                background-color: white;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+
+            .tab-content h2 {
+                color: #333;
+                border-bottom: 2px solid #ccc;
+                padding-bottom: 10px;
+                margin-top: 0;
+            }
+
+            .tab-content h3 {
+                color: #555;
+                margin-top: 25px;
+                border-left: 4px solid #04aa6d;
+                padding-left: 10px;
+            }
+
+            .tab-content.active {
+                display: block;
+            }
+
+            /* --- Question and Answer Styling --- */
+            .question-block {
+                border: 1px solid #e0e0e0;
+                padding: 15px;
+                margin-bottom: 10px;
+                border-radius: 5px;
+                background-color: #fcfcfc;
+            }
+
+            .question-text {
+                font-weight: bold;
+                color: #000;
+                margin-bottom: 10px;
+            }
+
+            .answer-content {
+                display: none;
+                padding: 10px;
+                margin-top: 10px;
+                border-top: 1px dashed #ccc;
+                background-color: #e9ffe6;
+                border-radius: 3px;
+                font-style: italic;
+            }
+
+            .show-answer-btn {
+                background-color: #04aa6d;
+                color: white;
+                border: none;
+                padding: 8px 15px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                font-size: 14px;
+                margin: 4px 2px;
+                cursor: pointer;
+                border-radius: 4px;
+                transition: background-color 0.3s;
+            }
+
+            .show-answer-btn:hover {
+                background-color: #00875c;
+            }
+
+            .show-answer-btn.hide {
+                background-color: #cc0000;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="navbar">
+            <a href="#home" onclick="openTab(event, 'home')" class="active-link">🏠 Home</a>
+            <a href="#notes" onclick="openTab(event, 'notes')">📝 Notes</a>
+            <a href="#about" onclick="openTab(event, 'about')">ℹ️ About</a>
+
+            <div class="dropdown">
+                <button class="dropbtn">Subjects ▼</button>
+                <div class="dropdown-content">
+                    <a href="#maths" onclick="openTab(event, 'maths')">📐 Maths</a>
+                    <a href="#science" onclick="openTab(event, 'science')">🔬 Science</a>
+                    <a href="#social-science" onclick="openTab(event, 'social-science')">🌍 Social Science</a>
+                    <a href="#sanskrit" onclick="openTab(event, 'sanskrit')">🕉️ Sanskrit</a>
+                    <a href="#english" onclick="openTab(event, 'english')">📚 English</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="home" class="tab-content active">
+            <h2>Welcome to the Subject Dashboard</h2>
+            <p>
+                This is your central hub for all academic subjects. Use the **Subjects** dropdown to find chapter-wise
+                questions and interactive answers.
+            </p>
+        </div>
+
+        <div id="notes" class="tab-content">
+            <h2>General Notes and Study Tips</h2>
+            <p>
+                Consider the following situations of daily life and think what happens when milk is left at room
+                temperature during summers. an iron tawa/pan/nail is left exposed to humid atmosphere. grapes get
+                fermented. food is cooked. food gets digested in our body. we respire.
+            </p>
+        </div>
+
+        <div id="about" class="tab-content">
+            <h2>About This Dashboard</h2>
+            <p>This dashboard is now fully interactive with Q and A sections.</p>
+        </div>
+
+        <div id="maths" class="tab-content">
+            <h2>📐 Mathematics: Chapterwise Questions</h2>
+
+            <h3>Chapter 1: Real Numbers</h3>
+
+            <div class="question-block">
+                <div class="question-text">
+                    Q1. State the formula for the distance between two points $(x_1, y_1)$ and $(x_2, y_2)$?
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">$$D = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$</div>
+            </div>
+
+            <h3>Chapter 2: Polynomials</h3>
+
+            <div class="question-block">
+                <div class="question-text">
+                    Q2. State the Quadratic Formula used to find the roots of $ax^2 + bx + c = 0$.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</div>
+            </div>
+
+            <h3>Chapter 3: Introduction to Trigonometry</h3>
+
+            <div class="question-block">
+                <div class="question-text">
+                    Q3. Define $\tan(\theta)$ in terms of the sides of a right-angled triangle.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">$\tan(\theta) = \frac{\text{Opposite Side}}{\text{Adjacent Side}}$.</div>
+            </div>
+        </div>
+
+        <div id="science" class="tab-content">
+            <h2>🔬 Science: Chapterwise Questions</h2>
+
+            <h3>Chapter 1: Chemical Reactions and Equations</h3>
+
+            <div class="question-block">
+                <div class="question-text">
+                    Q1. Balance the following chemical equation: $\text{H}_2 + \text{O}_2 \rightarrow
+                    \text{H}_2\text{O}$
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    The balanced equation is: $\mathbf{2\text{H}_2 + \text{O}_2 \rightarrow 2\text{H}_2\text{O}}$.
+                </div>
+            </div>
+
+            <h3>Chapter 2: Life Processes</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q2. Name the two main transport systems in a plant.</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    The two main transport systems are **Xylem** (transports water) and **Phloem** (transports food).
+                </div>
+            </div>
+
+            <h3>Chapter 3: Electricity</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q3. State Ohm's Law.</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    Ohm's Law states that the potential difference ($V$) across an ideal conductor is proportional to
+                    the current ($I$) through it: $V = IR$.
+                </div>
+            </div>
+        </div>
+
+        <div id="social-science" class="tab-content">
+            <h2>🌍 Social Science: Chapterwise Questions</h2>
+
+            <h3>Chapter 1: The Rise of Nationalism in Europe (History)</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q1. Who was Giuseppe Mazzini?</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    Giuseppe Mazzini was an Italian revolutionary who founded two secret societies: Young Italy and
+                    Young Europe. He believed God had intended nations to be the natural units of mankind.
+                </div>
+            </div>
+
+            <h3>Chapter 2: Resources and Development (Geography)</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q2. What is the difference between biotic and abiotic resources?</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    **Biotic resources** are obtained from the biosphere (e.g., human beings, fauna, fisheries).
+                    **Abiotic resources** are composed of non-living things (e.g., rocks, metals, water).
+                </div>
+            </div>
+        </div>
+
+        <div id="sanskrit" class="tab-content">
+            <h2>🕉️ Sanskrit: Chapterwise Questions</h2>
+
+            <h3>Chapter 1: Sandhi (Joining of Letters)</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q1. What is the result of the Sandhi of $\text{vidyā} + \text{ālaya}$?</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    $\text{vidyā} + \text{ālaya} = \mathbf{\text{vidyālaya}}$ (विद्या + आलय = विद्यालयः). This is an
+                    example of $\text{dīrgha}$ (long) Sandhi.
+                </div>
+            </div>
+
+            <h3>Chapter 2: Subhashitani (Good Sayings)</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q2. Translate the Sanskrit word 'mitram' into English.</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">$\text{mitram}$ (मित्रम्) translates to **Friend**.</div>
+            </div>
+        </div>
+
+        <div id="english" class="tab-content">
+            <h2>📚 English: Chapterwise Questions</h2>
+
+            <h3>Chapter 1: Tenses</h3>
+
+            <div class="question-block">
+                <div class="question-text">
+                    Q1. Identify the tense in the following sentence: "She has been reading a novel for two hours."
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">The tense is **Present Perfect Continuous Tense**.</div>
+            </div>
+
+            <h3>Chapter 2: First Flight (Prose)</h3>
+
+            <div class="question-block">
+                <div class="question-text">Q2. What is a 'metaphor'? Give an example.</div>
+                <button class="show-answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer-content">
+                    A **metaphor** is a figure of speech in which a word or phrase is applied to an object or action to
+                    which it is not literally applicable. Example: "The world is a stage."
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // --- Tab Switching Function ---
+            function openTab(evt, tabName) {
+                var i, tabContent, tabLinks, dropdownLinks;
+
+                tabContent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabContent.length; i++) {
+                    tabContent[i].classList.remove("active");
+                }
+
+                tabLinks = document.getElementsByClassName("navbar")[0].getElementsByTagName("a");
+                for (i = 0; i < tabLinks.length; i++) {
+                    tabLinks[i].classList.remove("active-link");
+                }
+
+                dropdownLinks = document.getElementsByClassName("dropdown-content")[0].getElementsByTagName("a");
+                for (i = 0; i < dropdownLinks.length; i++) {
+                    dropdownLinks[i].classList.remove("active-link");
+                }
+
+                document.getElementById(tabName).classList.add("active");
+                evt.currentTarget.classList.add("active-link");
+            }
+
+            // --- Interactive Question/Answer Function ---
+            function toggleAnswer(button) {
+                var parentBlock = button.parentElement;
+                var answer = parentBlock.getElementsByClassName("answer-content")[0];
+
+                if (answer.style.display === "block") {
+                    answer.style.display = "none";
+                    button.textContent = "Show Answer";
+                    button.classList.remove("hide");
+                } else {
+                    answer.style.display = "block";
+                    button.textContent = "Hide Answer";
+                    button.classList.add("hide");
+                }
+            }
+
+            // Load Home tab on startup
+            document.addEventListener("DOMContentLoaded", (event) => {
+                if (!document.getElementById("home").classList.contains("active")) {
+                    document.getElementById("home").classList.add("active");
+                }
+            });
+        </script>
+    </body>
+</html>
